@@ -148,7 +148,7 @@ export async function runEndToEndSettlement(options = {}) {
     });
 
     // Step 3: Agent-A locks Mock USDC in escrow via sic_create_task.
-    const createReceipt = await escrow.${ct}('sic_create_task', {
+    const createReceipt = await escrow.callTool('sic_create_task', {
       poster: PLACEHOLDER_ACCOUNTS.agentA,
       worker: String(quoteData.workerAddress),
       a2aTaskId: quotedTask.id,
@@ -201,7 +201,7 @@ export async function runEndToEndSettlement(options = {}) {
     });
 
     // Step 6: Agent-A verifies artifact hash and releases escrow via sic_accept (0.50% fee split).
-    const releaseReceipt = await escrow.${ct}('sic_accept', {
+    const releaseReceipt = await escrow.callTool('sic_accept', {
       taskId: escrowTaskId,
       poster: PLACEHOLDER_ACCOUNTS.agentA,
       verifiedArtifactHash: recomputedHash,
