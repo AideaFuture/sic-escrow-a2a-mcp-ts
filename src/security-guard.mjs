@@ -284,7 +284,10 @@ export function redactSecrets(input, extraSecrets = [], env = process.env) {
     return out;
   };
 
-  /** @param {unknown} value */
+  /**
+   * @param {unknown} value
+   * @returns {unknown}
+   */
   const walk = (value) => {
     if (typeof value === 'bigint') {
       return value.toString();
