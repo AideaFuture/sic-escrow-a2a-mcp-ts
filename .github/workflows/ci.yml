@@ -1,0 +1,27 @@
+name: CI — Tests, Strict Typecheck & Local Anvil Escrow Demo
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Foundry Anvil & start local loopback node (127.0.0.1:8545)
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Run strict TypeScript check, unit tests & live local Anvil simulation
+        run: |
+          anvil --host 127.0.0.1 --port 8545 > /tmp/anvil.log 2>&1 &
+          sleep 2
+          npx --yes typescript@5.8.3 --noEmit
+          node --test
+          node demo_anvil_sim.mjs
