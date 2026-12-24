@@ -158,7 +158,7 @@ export class LocalAnvilMockEscrowBackend {
    * @param {Record<string, unknown>} args
    * @returns {Promise<Record<string, unknown>>}
    */
-  async ${ct}(toolName, args = {}) {
+  async callTool(toolName, args = {}) {
     assertToolAllowed(this.policy, toolName);
 
     switch (toolName) {
@@ -415,7 +415,7 @@ export class StdioMcpEscrowClient {
    * @param {import('./types.d.ts').EscrowToolName} toolName
    * @param {Record<string, unknown>} [args]
    */
-  async ${ct}(toolName, args = {}) {
+  async callTool(toolName, args = {}) {
     assertToolAllowed(this.policy, toolName);
     if (toolName === 'sic_create_task' && args.amountUsdc !== undefined) {
       const amountMicro = parseUsdcToMicro(/** @type {string | number | bigint} */ (args.amountUsdc));
