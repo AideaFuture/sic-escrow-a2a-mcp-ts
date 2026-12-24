@@ -193,7 +193,7 @@ export function createWorkerA2AServer(options) {
           }
 
           const escrowTaskId = String(dataPart?.data?.escrowTaskId ?? '');
-          const inspected = await options.escrow.${ct}('sic_get_task', { taskId: escrowTaskId });
+          const inspected = await options.escrow.callTool('sic_get_task', { taskId: escrowTaskId });
           const escrowTask = /** @type {Record<string, unknown>} */ (inspected.task);
 
           if (escrowTask.status !== 'OPEN') {
@@ -227,7 +227,7 @@ export function createWorkerA2AServer(options) {
           task.state = 'working';
           task.history.push(message);
 
-          await options.escrow.${ct}('sic_accept_task', {
+          await options.escrow.callTool('sic_accept_task', {
             taskId: escrowTaskId,
             worker: options.workerAddress,
           });
@@ -236,7 +236,7 @@ export function createWorkerA2AServer(options) {
           const canonicalJson = JSON.stringify(deliverable.body);
           const artifactHash = sha256Hex(canonicalJson);
 
-          const submitReceipt = await options.escrow.${ct}('sic_submit_work', {
+          const submitReceipt = await options.escrow.callTool('sic_submit_work', {
             taskId: escrowTaskId,
             worker: options.workerAddress,
             artifactHash,
