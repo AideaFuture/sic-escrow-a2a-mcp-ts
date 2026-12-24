@@ -1,0 +1,40 @@
+{
+  "name": "sic-escrow-a2a-mcp-ts",
+  "version": "0.1.0",
+  "description": "Google A2A (Agent2Agent Protocol) + TypeScript-typed MCP bridge for sic-escrow USDC task settlement on Base, with default read-only mainnet guardrails and an offline Anvil-compatible simulation.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "types": "./src/types.d.ts",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./security-guard": "./src/security-guard.mjs",
+    "./mcp-adapter": "./src/mcp-escrow-adapter.mjs",
+    "./a2a-server": "./src/a2a-server.mjs",
+    "./agent-runner": "./src/agent-runner.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo_anvil_sim.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "sic-escrow",
+    "a2a",
+    "agent2agent",
+    "mcp",
+    "model-context-protocol",
+    "usdc",
+    "base",
+    "escrow",
+    "typescript",
+    "ai-agents"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "homepage": "https://siccfo.github.io/sic-escrow/"
+}
