@@ -22,6 +22,7 @@ jobs:
         run: |
           anvil --host 127.0.0.1 --port 8545 > /tmp/anvil.log 2>&1 &
           sleep 2
-          npx --yes -p typescript@5.8.3 tsc --noEmit
+          npm install --no-save --ignore-scripts typescript@5.8.3 @types/node@22
+          npx tsc --noEmit
           node --test
           node demo_anvil_sim.mjs
